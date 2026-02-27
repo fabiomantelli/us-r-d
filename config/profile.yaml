@@ -1,0 +1,124 @@
+######################################################################
+# Perfil principal para o Funding Finder
+# Ajuste estes campos se seu contexto mudar.
+######################################################################
+
+dados_pessoais:
+  nome: "Fabio Mantelli"
+  residencia: "Winter Garden, FL"
+  status_imigratorio: "permanent resident (green card)"
+  afiliacao_potencial: "UCF (via professor colaborador)"
+  observacoes:
+    - "Experiência com medição fasorial sincronizada (PMUs, synchrophasors) desde 2009."
+    - "Histórico de cooperação com o ONS (Brasil) e operação de sistemas elétricos."
+    - "Dados de baixa tensão de 28 universidades desde 2010, medidos 24/7."
+    - "Interesse em IA / aprendizado de máquina aplicado a sistemas elétricos (inclui certificação AWS AI Practitioner)."
+
+palavras_chave:
+  tecnicas:
+    - "synchrophasor"
+    - "phasor measurement unit"
+    - "PMU"
+    - "wide-area monitoring"
+    - "state estimation"
+    - "fault location"
+    - "event detection"
+    - "distribution feeder"
+    - "low-voltage"
+    - "grid resilience"
+    - "situational awareness"
+    - "anomaly detection"
+    - "energy"
+    - "electrical systems"
+    - "power systems"
+  ia_ml:
+    - "machine learning"
+    - "deep learning"
+    - "pattern recognition"
+    - "time series"
+    - "big data"
+    - "data analytics"
+    - "AI for energy"
+
+preferencias_agencias:
+  # Usado para filtros na chamada da API Grants.gov
+  filtro:
+    - "DOE"
+    - "ARPA-E"
+    - "NSF"
+  # Bônus de score por agência (score_agencia)
+  bonus_agencias:
+    DOE: 3.0
+    "ARPA-E": 4.0
+    NSF: 3.0
+
+pesos_score:
+  # score_total ≈
+  #   tecnico      * score_tecnico
+  # + ia           * score_ia
+  # + agencia      * score_agencia
+  # + elegibilidade* score_elegibilidade
+  # + prazo        * score_prazo
+  tecnico: 1.5
+  ia: 1.2
+  agencia: 1.0
+  elegibilidade: 0.8
+  prazo: 0.5
+
+bonus_score:
+  # Palavras técnicas que recebem peso extra dentro do score_técnico
+  palavras_tecnicas:
+    synchrophasor: 3.0
+    "phasor measurement unit": 3.0
+    PMU: 3.0
+    "energy": 2.0
+    "electrical systems": 2.0
+    "power systems": 2.0
+    phasor: 2.5
+    "grid": 1.5
+    "grid resilience": 2.0
+    "grid modernization": 2.5
+    "distribution": 2.0
+    "distribution feeder": 2.0
+    "low-voltage": 2.0
+    "wide-area monitoring": 1.5
+  # Palavras ligadas a IA / Big Data
+  palavras_ia:
+    "machine learning": 2.0
+    "AI": 2.0
+    "data analytics": 1.5
+    "big data": 1.5
+    "time series": 1.5
+    "predictive": 1.5
+
+elegibilidade:
+  # Textos de elegibilidade que são considerados alinhados ao seu contexto.
+  preferida:
+    - "Unrestricted"
+    - "Public and State controlled institutions of higher education"
+    - "Private institutions of higher education"
+    - "Nonprofits"
+    - "For-profit organizations other than small businesses"
+    - "Small businesses"
+  # Frases que, se aparecerem isoladamente, tendem a indicar baixa aderência.
+  penalizar_se_contem:
+    - "foreign governments only"
+
+regras_prazo:
+  # Penalizar oportunidades com prazo muito curto.
+  min_dias_restantes: 30
+  penalidade_menos_30_dias: -2.0
+
+parametros_busca:
+  top_n_padrao: 20
+  max_resultados_api: 200
+  status_oportunidade:
+    - "forecasted"
+    - "posted"
+  categorias:
+    - "energy"
+    - "science"
+    - "engineering"
+    - "infrastructure"
+    - "technology"
+
